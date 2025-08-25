@@ -1,0 +1,10 @@
+-- Script de Imortalidade
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+-- Loop para manter a vida cheia
+humanoid.Health = humanoid.MaxHealth
+humanoid:GetPropertyChangedSignal("Health"):Connect(function()
+    humanoid.Health = humanoid.MaxHealth
+end)
